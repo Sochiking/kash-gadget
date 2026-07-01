@@ -38,7 +38,9 @@ export default function BrandContent({ brand, products }: BrandContentProps) {
 
   const saveCartToStorage = (updatedCart: CartItem[]) => {
     try {
-      localStorage.setItem('kashmir_gadgets_cart', JSON.stringify(updatedCart));
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('kashmir_gadgets_cart', JSON.stringify(updatedCart));
+      }
     } catch (e) {
       console.error('Failed to save cart to local storage', e);
     }

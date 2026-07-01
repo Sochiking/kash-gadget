@@ -31,7 +31,7 @@ const FLASH_DEALS = [
     discountPercent: 23
   },
   {
-    productId: 'pb-1',
+    productId: 'pb-3',
     salePrice: 85,
     tagline: 'Save 34% on high-capacity smart energy!',
     claimedCount: 14,
@@ -128,7 +128,7 @@ export default function Hero({ searchQuery, setSearchQuery, onSearchFocus, onAdd
         </span>
 
         {/* Hero Title */}
-        <h1 className="text-4xl sm:text-6xl font-light leading-tight mb-4 text-white tracking-tight animate-fade-in-up">
+        <h1 className="display-heading leading-tight mb-4 text-white tracking-tight animate-fade-in-up">
           The Future of <span className="font-bold text-white">Connectivity</span>
         </h1>
 
@@ -150,7 +150,7 @@ export default function Hero({ searchQuery, setSearchQuery, onSearchFocus, onAdd
             />
             <button
               onClick={onSearchFocus}
-              className="flex-shrink-0 bg-white hover:bg-gray-100 active:scale-95 text-black px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-1.5 shadow-md"
+              className="button-text flex-shrink-0 bg-white hover:bg-gray-100 active:scale-95 text-black px-6 py-2.5 rounded-full uppercase tracking-widest transition-all flex items-center gap-1.5 shadow-md"
             >
               <Search className="w-3.5 h-3.5 text-black" />
               <span>Search</span>

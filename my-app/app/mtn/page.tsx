@@ -34,7 +34,9 @@ export default function MTNPage() {
 
   const saveCartToStorage = (updatedCart: CartItem[]) => {
     try {
-      localStorage.setItem('kashmir_gadgets_cart', JSON.stringify(updatedCart));
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('kashmir_gadgets_cart', JSON.stringify(updatedCart));
+      }
     } catch (e) {
       console.error('Failed to save cart to local storage', e);
     }
@@ -104,8 +106,9 @@ export default function MTNPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 text-black">
+    <div className="min-h-screen flex flex-col bg-yellow-50 text-zinc-950">
       <Navbar
+        theme="mtn"
         selectedCategory={selectedCategory}
         setSelectedCategory={(cat) => {
           if (cat) window.location.href = `/?category=${cat}`;
@@ -116,16 +119,16 @@ export default function MTNPage() {
         onCartOpen={() => setIsCartOpen(true)}
       />
 
-      <main className="flex-1 pt-24 pb-16">
+      <main className="flex-1 pt-24 pb-16 bg-yellow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="mb-8">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-yellow-600 hover:text-yellow-700 transition-colors uppercase tracking-widest mb-6">
+            <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-bold text-yellow-700 hover:text-yellow-800 transition-colors uppercase tracking-widest mb-6">
               <ArrowLeft className="w-4 h-4" /> Back to Store
             </Link>
             
-            <div className="bg-yellow-400 border border-yellow-500 rounded-lg p-8 sm:p-12 text-center shadow-md relative overflow-hidden">
-              <span className="text-[10px] bg-black text-yellow-400 px-3 py-1 rounded-sm uppercase tracking-widest font-bold inline-flex items-center gap-1 mb-4 shadow-sm">
+            <div className="bg-gradient-to-br from-yellow-400 via-yellow-300 to-yellow-500 border border-yellow-500 rounded-lg p-8 sm:p-12 text-center shadow-lg relative overflow-hidden">
+              <span className="text-[10px] bg-zinc-950 text-yellow-300 px-3 py-1 rounded-sm uppercase tracking-widest font-bold inline-flex items-center gap-1 mb-4 shadow-sm">
                 <Wifi className="w-3.5 h-3.5" /> Official Partner
               </span>
               <h1 className="text-3xl md:text-5xl font-black text-black tracking-tight mb-4">
@@ -137,9 +140,9 @@ export default function MTNPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-8">
-            <h2 className="text-sm font-bold text-zinc-800 uppercase tracking-wider">
-              MTN Devices & Plans <span className="text-[10px] bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-sm ml-2 font-bold">{filteredProducts.length}</span>
+          <div className="flex items-center justify-between border-b border-yellow-500/30 pb-4 mb-8">
+            <h2 className="text-sm font-bold text-yellow-700 uppercase tracking-wider">
+              MTN Devices & Plans <span className="text-[10px] bg-yellow-400 text-black px-2 py-0.5 rounded-sm ml-2 font-bold">{filteredProducts.length}</span>
             </h2>
           </div>
 
@@ -159,6 +162,7 @@ export default function MTNPage() {
                 <ProductCard
                   key={product.id}
                   product={product}
+                  theme="mtn"
                   onAddToCart={(p) => handleAddToCart(p, 1)}
                   onViewDetails={handleViewDetails}
                 />
@@ -170,6 +174,7 @@ export default function MTNPage() {
 
       <CartDrawer
         isOpen={isCartOpen}
+        theme="mtn"
         onClose={() => setIsCartOpen(false)}
         cartItems={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
@@ -179,6 +184,7 @@ export default function MTNPage() {
 
       <ProductModal
         product={activeProduct}
+        theme="mtn"
         isOpen={isDetailOpen}
         onClose={() => setIsDetailOpen(false)}
         onAddToCart={handleAddToCart}

@@ -257,7 +257,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onClearCart 
                 <button
                   type="button"
                   onClick={applyPromo}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-sm text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-sm button-text uppercase tracking-widest transition-all flex items-center gap-1 cursor-pointer"
                 >
                   <Ticket className="w-3.5 h-3.5" />
                   Apply
@@ -420,7 +420,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onClearCart 
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-sm transition-colors text-xs uppercase tracking-widest shadow-sm cursor-pointer"
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-sm transition-colors button-text uppercase tracking-widest shadow-sm cursor-pointer"
                 >
                   <ShieldCheck className="w-4 h-4 inline-block mr-1.5 align-middle" />
                   <span className="align-middle">Secure Order ₦{total.toLocaleString()}</span>
@@ -497,7 +497,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, onClearCart 
 
               <button
                 onClick={handleSuccessFinish}
-                className="w-full max-w-md bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-sm transition-all text-xs uppercase tracking-widest cursor-pointer"
+                className="w-full max-w-md bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-sm transition-all button-text uppercase tracking-widest cursor-pointer"
               >
                 Complete & Empty Bag
               </button>

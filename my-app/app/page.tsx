@@ -27,16 +27,19 @@ import CheckoutModal from './src/components/CheckoutModal';
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  
+  useEffect(() => {
     try {
-      const storedCart = localStorage.getItem('kashmir_gadgets_cart');
-      return storedCart ? (JSON.parse(storedCart) as CartItem[]) : [];
+      const storedCart = window.localStorage.getItem('kashmir_gadgets_cart');
+      if (storedCart) {
+        setCartItems(JSON.parse(storedCart) as CartItem[]);
+      }
     } catch (e) {
       console.error('Failed to load cart from local storage', e);
-      return [];
     }
-  });
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  }, []);
   
   // Modal toggles
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -49,7 +52,9 @@ export default function App() {
   // Save cart to localStorage when changed
   const saveCartToStorage = (updatedCart: CartItem[]) => {
     try {
-      localStorage.setItem('kashmir_gadgets_cart', JSON.stringify(updatedCart));
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('kashmir_gadgets_cart', JSON.stringify(updatedCart));
+      }
     } catch (e) {
       console.error('Failed to save cart to local storage', e);
     }

@@ -718,7 +718,7 @@ export const PRODUCTS: Product[] = [
 
   // POWER BANKS
   {
-    id: 'pb-1',
+    id: 'pb-3',
     name: 'AeroCharge 25000mAh 145W Power Bank',
     category: 'Power Banks',
     price: 75000,
@@ -743,7 +743,7 @@ export const PRODUCTS: Product[] = [
     stock: 18,
   },
   {
-    id: 'pb-2',
+    id: 'pb-4',
     name: 'MagSlim 10000mAh Magnetic Power Bank',
     category: 'Power Banks',
     price: 28000,
@@ -768,7 +768,7 @@ export const PRODUCTS: Product[] = [
 
   // EXTENSIONS
   {
-    id: 'ext-1',
+    id: 'ext-3',
     name: 'SurgeBlock 8-Outlet Smart Power Strip',
     category: 'Extensions',
     price: 45000,
@@ -793,7 +793,7 @@ export const PRODUCTS: Product[] = [
     stock: 15,
   },
   {
-    id: 'ext-2',
+    id: 'ext-4',
     name: 'DeskHub Multi-Socket Charging Cube',
     brand: 'Samsung',
     category: 'Watch',
@@ -819,7 +819,7 @@ export const PRODUCTS: Product[] = [
 
   // POWER BANKS
   {
-    id: 'pb-1',
+    id: 'pb-5',
     name: 'AeroCharge 25000mAh 145W Power Bank',
     category: 'Power Banks',
     price: 75000,
@@ -844,7 +844,7 @@ export const PRODUCTS: Product[] = [
     stock: 18,
   },
   {
-    id: 'pb-2',
+    id: 'pb-6',
     name: 'MagSlim 10000mAh Magnetic Power Bank',
     category: 'Power Banks',
     price: 28000,
@@ -869,7 +869,7 @@ export const PRODUCTS: Product[] = [
 
   // EXTENSIONS
   {
-    id: 'ext-1',
+    id: 'ext-5',
     name: 'SurgeBlock 8-Outlet Smart Power Strip',
     category: 'Extensions',
     price: 45000,
@@ -894,7 +894,7 @@ export const PRODUCTS: Product[] = [
     stock: 15,
   },
   {
-    id: 'ext-2',
+    id: 'ext-6',
     name: 'DeskHub Multi-Socket Charging Cube',
     category: 'Extensions',
     price: 25000,
